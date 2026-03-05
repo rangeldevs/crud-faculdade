@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD Faculdade</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+
+<h1>Cadastro de Alunos</h1>
+
+<form action="/alunos" method="POST">
+<input type="text" name="nome" placeholder="Nome" required>
+<input type="email" name="email" placeholder="Email" required>
+<button type="submit">Cadastrar</button>
+</form>
+
+<h2>Lista de Alunos</h2>
+
+<ul id="lista"></ul>
+
+</div>
+
+<script>
+fetch("/alunos")
+.then(res => res.json())
+.then(data => {
+const lista = document.getElementById("lista")
+
+data.forEach(aluno => {
+lista.innerHTML += `
+<li>
+${aluno.nome} - ${aluno.email}
+<a href="/delete/${aluno.id}">Excluir</a>
+</li>
+`
+})
+})
+</script>
+</body>
+</html>
